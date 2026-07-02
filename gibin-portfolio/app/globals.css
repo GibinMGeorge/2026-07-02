@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #08090c;
+  color: #f4f4f5;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+::selection { background: rgba(99,102,241,.4); color: white; }
+.site-bg {
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(76, 82, 190, .14), transparent 28rem),
+    radial-gradient(circle at 90% 20%, rgba(34, 211, 238, .07), transparent 24rem);
+}
+.grid-fade {
+  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+.text-gradient {
+  background: linear-gradient(100deg, #fff 20%, #a5b4fc 70%, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hairline { border-color: rgba(255,255,255,.09); }
+.card {
+  background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+  border: 1px solid rgba(255,255,255,.09);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+.card:hover { border-color: rgba(165,180,252,.28); }
+.orb { filter: blur(70px); animation: drift 12s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(70px, 35px) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .orb { animation: none; }
+}

@@ -1,0 +1,19 @@
+GIBIN M GEORGE
+Software Engineer — Denver, Colorado, USA
+
+Email: gibinmgeorge18@gmail.com
+LinkedIn: https://www.linkedin.com/in/gibin-m-george
+GitHub: https://github.com/GibinMGeorge
+
+SUMMARY
+Software Engineer experienced in Java, Spring Boot, microservices, Kubernetes, and cloud technologies. Building scalable enterprise applications, modernizing backend systems, and exploring cloud-powered AI solutions.
+
+EXPERIENCE
+Software Engineer — Spectrum (via Infosys), Jun 2025–Present
+- Migrated enterprise services from Java 11 to Java 21 and upgraded Spring Boot applications.
+- Developed REST APIs and microservices, automated tests, and Kubernetes deployment workflows.
+- Supported production systems using Splunk, Kubernetes diagnostics, and application debugging.
+
+EDUCATION
+M.S. Information Technology — Arizona State University, 2025–2026
+B.Tech. Information Technology — APJ Abdul Kalam Technological University, 2019–2023
