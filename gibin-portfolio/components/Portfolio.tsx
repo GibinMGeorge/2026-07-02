@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 import {
   ArrowRight, BriefcaseBusiness, CheckCircle2, ChevronRight, CloudCog, Code2,
   Download, ExternalLink, Github, GraduationCap, Linkedin, Mail, MapPin,
-  Menu, ServerCog, Sparkles, X, Zap
+  Menu, Moon, ServerCog, Sparkles, Sun, X, Zap
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const nav = ["About", "Experience", "Projects", "Skills", "Education", "Contact"];
 const skills = {
@@ -57,6 +57,24 @@ function SectionTitle({ eyebrow, title, copy }: { eyebrow: string; title: string
 
 export default function Portfolio() {
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    const initialTheme = savedTheme === "light" ? "light" : "dark";
+    setTheme(initialTheme);
+    document.documentElement.classList.toggle("light", initialTheme === "light");
+    document.documentElement.classList.toggle("dark", initialTheme === "dark");
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    localStorage.setItem("portfolio-theme", nextTheme);
+    document.documentElement.classList.toggle("light", nextTheme === "light");
+    document.documentElement.classList.toggle("dark", nextTheme === "dark");
+  };
+
   return (
     <main className="site-bg min-h-screen overflow-hidden">
       <div className="grid-fade pointer-events-none absolute inset-x-0 top-0 h-[820px]" />
@@ -69,10 +87,20 @@ export default function Portfolio() {
           <div className="hidden items-center gap-7 md:flex">
             {nav.map(item => <a key={item} href={`#${item.toLowerCase()}`} className="text-sm text-zinc-400 transition hover:text-white">{item}</a>)}
           </div>
-          <a href="mailto:gibinmgeorge18@gmail.com" className="hidden items-center gap-2 rounded-full border hairline px-4 py-2 text-xs font-medium text-zinc-200 transition hover:bg-white/5 md:flex">
-            Let&apos;s talk <ArrowRight size={14} />
-          </a>
-          <button onClick={() => setOpen(!open)} className="rounded-md p-2 text-zinc-300 md:hidden" aria-label="Toggle menu">{open ? <X /> : <Menu />}</button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={toggleTheme}
+              className="theme-toggle flex h-9 w-9 items-center justify-center rounded-full border hairline text-zinc-400 transition hover:bg-white/5 hover:text-white"
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            >
+              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+            <a href="mailto:gibinmgeorge18@gmail.com" className="hidden items-center gap-2 rounded-full border hairline px-4 py-2 text-xs font-medium text-zinc-200 transition hover:bg-white/5 md:flex">
+              Let&apos;s talk <ArrowRight size={14} />
+            </a>
+            <button onClick={() => setOpen(!open)} className="rounded-md p-2 text-zinc-300 md:hidden" aria-label="Toggle menu">{open ? <X /> : <Menu />}</button>
+          </div>
         </div>
         {open && <div className="border-t hairline bg-[#0b0c10] px-5 py-4 md:hidden">{nav.map(item => <a onClick={() => setOpen(false)} key={item} href={`#${item.toLowerCase()}`} className="block py-3 text-zinc-300">{item}</a>)}</div>}
       </nav>
@@ -92,7 +120,7 @@ export default function Portfolio() {
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .28 }} className="mt-9 flex flex-wrap gap-3">
             <a href="#projects" className="flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-indigo-100">View projects <ArrowRight size={16} /></a>
-            <a href="/Gibin_M_George_Resume.txt" download className="flex items-center gap-2 rounded-lg border hairline bg-white/[.03] px-5 py-3 text-sm font-medium text-white transition hover:bg-white/[.07]"><Download size={16} /> Download résumé</a>
+            <a href="/Gibin_George_SDE.pdf" download className="flex items-center gap-2 rounded-lg border hairline bg-white/[.03] px-5 py-3 text-sm font-medium text-white transition hover:bg-white/[.07]"><Download size={16} /> Download résumé</a>
             <a href="#contact" className="flex items-center gap-2 px-4 py-3 text-sm font-medium text-zinc-400 transition hover:text-white">Contact me <ChevronRight size={16} /></a>
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .55 }} className="mt-16 flex flex-wrap gap-x-7 gap-y-3 font-mono text-[11px] uppercase tracking-widest text-zinc-600">
@@ -106,7 +134,7 @@ export default function Portfolio() {
           <SectionTitle eyebrow="01 / About" title="Engineering resilient systems for the real world." />
           <motion.div {...reveal} className="space-y-5 text-base leading-8 text-zinc-400">
             <p className="text-xl leading-8 text-zinc-200">Software Engineer experienced in developing and modernizing enterprise applications with Java, Spring Boot, microservices, Kubernetes, and cloud technologies.</p>
-            <p>At Spectrum through Infosys, I contribute to application modernization, API development, production support, automated testing, CI/CD, and Kubernetes-based deployments.</p>
+            <p>At Spectrum, I contribute to application modernization, API development, production support, automated testing, CI/CD, and Kubernetes-based deployments.</p>
             <p>I&apos;m pursuing an M.S. in Information Technology at Arizona State University, driven by a fascination with backend engineering, distributed systems, cloud platforms, and artificial intelligence.</p>
             <div className="grid grid-cols-3 gap-3 pt-5">
               {[["Java 21", "Modernization"], ["Cloud", "Infrastructure"], ["AI / ML", "Exploration"]].map(([a,b]) => <div key={a} className="card rounded-xl p-4"><p className="font-mono text-sm text-white">{a}</p><p className="mt-1 text-xs text-zinc-500">{b}</p></div>)}
@@ -160,8 +188,6 @@ export default function Portfolio() {
                 <div className="relative mt-auto pt-6">
                   <div className="mb-6 flex flex-wrap gap-1.5">{p.tech.map(x => <span key={x} className="rounded bg-white/[.05] px-2 py-1 font-mono text-[10px] text-zinc-400">{x}</span>)}</div>
                   <div className="flex gap-3">
-                    <a href="https://github.com/GibinMGeorge" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-xs font-medium text-zinc-300 hover:text-white"><Github size={15} /> GitHub</a>
-                    <span className="text-zinc-700">/</span>
                     <span className="flex items-center gap-2 text-xs text-zinc-600"><ExternalLink size={14} /> Demo soon</span>
                   </div>
                 </div>
