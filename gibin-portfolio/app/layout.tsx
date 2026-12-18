@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Gibin M George — Software Engineer",
-  description: "Software engineer building scalable enterprise applications, backend systems, and cloud-powered AI solutions.",
+  description: "Gibin M George — Software Engineer in Denver building enterprise applications with Java, Python, AWS, and AI/ML. U.S. Permanent Resident, open to relocation and forward deployed, backend, cloud, and AI/ML engineering roles.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
