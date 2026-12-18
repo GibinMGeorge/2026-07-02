@@ -1,0 +1,58 @@
+.avatar {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: min(100%, 22rem);
+  aspect-ratio: 1;
+  perspective: 900px;
+  border-radius: 28%;
+}
+
+.avatar::before, .avatar::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.avatar::before {
+  inset: -18%;
+  background: radial-gradient(ellipse, #6366f13b, transparent 70%);
+}
+
+.avatar::after {
+  inset: 101% 14% -7%;
+  background: radial-gradient(ellipse, #6366f145, transparent 68%);
+  filter: blur(5px);
+}
+
+.figure, .image {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+
+.image {
+  filter: drop-shadow(0 14px 16px #19154c24);
+}
+
+@media (min-width: 768px) {
+  .avatar {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .avatar { width: min(56vw, 14rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .image { animation: float 6s ease-in-out infinite; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(1%); }
+  50% { transform: translateY(-2%); }
+}
+

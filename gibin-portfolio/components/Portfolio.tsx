@@ -7,6 +7,7 @@ import {
   Menu, Moon, ServerCog, ShieldCheck, Sparkles, Sun, X, Zap
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import HeroAvatar from "./HeroAvatar";
 
 const nav = ["About", "Experience", "Projects", "Skills", "Education", "Contact"];
 const skills = [
@@ -127,14 +128,14 @@ export default function Portfolio() {
         {open && <div id="mobile-navigation" className="mobile-navigation border-t hairline bg-[#0b0c10] px-5 py-4 md:hidden">{nav.map(item => <a onClick={() => setOpen(false)} key={item} href={`#${item.toLowerCase()}`} className="block py-3 text-zinc-300">{item}</a>)}</div>}
       </nav>
 
-      <section id="top" className="relative mx-auto flex min-h-[790px] max-w-6xl items-center px-5 pb-20 pt-28">
-        <div className="relative z-10 max-w-4xl">
+      <section id="top" className="relative mx-auto grid min-h-[790px] max-w-6xl content-center items-center gap-x-8 gap-y-10 px-5 pb-16 pt-28 md:grid-cols-[61%_1fr] md:pb-20">
+        <div className="relative z-10 min-w-0">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-7 inline-flex items-center gap-2 rounded-full border hairline bg-white/[.03] px-3 py-1.5 text-xs text-zinc-300">
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" /></span>
             Denver, Colorado · Open to relocation
           </motion.div>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .1 }} className="mb-4 font-mono text-sm text-indigo-300">SOFTWARE ENGINEER · BACKEND, CLOUD & AI/ML</motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }} className="text-gradient text-5xl font-semibold leading-[1.03] tracking-[-.055em] sm:text-6xl md:text-8xl">
+          <motion.h1 initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }} className="text-gradient text-5xl font-semibold leading-[1.03] tracking-[-.055em] sm:text-6xl md:text-[clamp(3.75rem,8.4vw,6rem)]">
             Gibin M George
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .18, duration: .6 }} className="mt-7 max-w-2xl text-lg leading-8 text-zinc-400 md:text-xl">
@@ -149,10 +150,11 @@ export default function Portfolio() {
             <a href="/Gibin_George_SDE.pdf" download className="flex items-center gap-2 rounded-lg border hairline bg-white/[.03] px-5 py-3 text-sm font-medium text-white transition hover:bg-white/[.07]"><Download size={16} /> Download résumé</a>
             <a href="#contact" className="flex items-center gap-2 px-4 py-3 text-sm font-medium text-zinc-400 transition hover:text-white">Contact me <ChevronRight size={16} /></a>
           </motion.div>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .55 }} className="mt-16 flex flex-wrap gap-x-7 gap-y-3 font-mono text-[11px] uppercase tracking-widest text-zinc-600">
-            {["Java 21", "Python", "Spring Boot", "AWS", "Kubernetes", "AI / ML"].map(x => <span key={x}>{x}</span>)}
-          </motion.div>
         </div>
+        <HeroAvatar />
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .55 }} className="flex flex-wrap gap-x-7 gap-y-3 font-mono text-[11px] uppercase tracking-widest text-zinc-600 md:mt-6">
+          {["Java 21", "Python", "Spring Boot", "AWS", "Kubernetes", "AI / ML"].map(x => <span key={x}>{x}</span>)}
+        </motion.div>
       </section>
 
       <section id="about" className="border-y hairline bg-black/10 py-24">
