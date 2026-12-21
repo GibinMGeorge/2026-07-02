@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import {
   ArrowRight, BriefcaseBusiness, CheckCircle2, ChevronRight, CloudCog, Code2,
-  Download, ExternalLink, Github, GraduationCap, Linkedin, Mail, MapPin,
+  Download, Github, GraduationCap, Linkedin, Mail, MapPin,
   Menu, Moon, ServerCog, ShieldCheck, Sparkles, Sun, X, Zap
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -227,11 +227,8 @@ export default function Portfolio() {
                   <p className="mt-4 text-sm leading-6 text-zinc-400">{p.description}</p>
                   <p className="mt-3 text-xs leading-5 text-zinc-500">{p.detail}</p>
                 </div>
-                <div className="relative mt-auto pt-6">
-                  <div className="mb-6 flex flex-wrap gap-1.5">{p.tech.map(x => <span key={x} className="rounded bg-white/[.05] px-2 py-1 font-mono text-[10px] text-zinc-400">{x}</span>)}</div>
-                  <div className="flex gap-3">
-                    <span className="flex items-center gap-2 text-xs text-zinc-500"><ExternalLink size={14} /> Demo soon</span>
-                  </div>
+                <div className="relative mt-auto flex flex-wrap gap-1.5 pt-6">
+                  {p.tech.map(x => <span key={x} className="rounded bg-white/[.05] px-2 py-1 font-mono text-[10px] text-zinc-400">{x}</span>)}
                 </div>
               </motion.article>
             ))}
@@ -280,7 +277,7 @@ export default function Portfolio() {
           </div>
           <a href="mailto:gibinmgeorge18@gmail.com" className="mt-9 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-black transition hover:bg-indigo-100"><Mail size={17} /> Send me an email</a>
           <div className="mt-10 flex justify-center gap-4">
-            <a aria-label="LinkedIn" href="https://www.linkedin.com/in/gibin-m-george" target="_blank" rel="noreferrer" className="rounded-full border hairline p-3 text-zinc-400 transition hover:border-indigo-300/30 hover:text-white"><Linkedin size={19}/></a>
+            <a aria-label="LinkedIn" href="https://www.linkedin.com/in/gibin-m-george-a71994244/" target="_blank" rel="noreferrer" className="rounded-full border hairline p-3 text-zinc-400 transition hover:border-indigo-300/30 hover:text-white"><Linkedin size={19}/></a>
             <a aria-label="GitHub" href="https://github.com/GibinMGeorge" target="_blank" rel="noreferrer" className="rounded-full border hairline p-3 text-zinc-400 transition hover:border-indigo-300/30 hover:text-white"><Github size={19}/></a>
             <a aria-label="Email" href="mailto:gibinmgeorge18@gmail.com" className="rounded-full border hairline p-3 text-zinc-400 transition hover:border-indigo-300/30 hover:text-white"><Mail size={19}/></a>
           </div>
