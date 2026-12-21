@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <title>GMG</title>
-  <rect width="32" height="32" rx="7" fill="#111126"/>
-  <g fill="none" stroke-width="2.35" stroke-linejoin="round">
-    <path stroke="#fff" d="M8.8 13.4v-1.1a2.8 2.8 0 0 0-5.6 0v7.4a2.8 2.8 0 0 0 5.6 0V16.5H6"/>
-    <path stroke="#babfff" d="M12.3 23.5v-14L16 17l3.7-7.5v14"/>
-    <path stroke="#84e5ff" d="M28.8 13.4v-1.1a2.8 2.8 0 0 0-5.6 0v7.4a2.8 2.8 0 0 0 5.6 0V16.5H26"/>
-  </g>
-</svg>
